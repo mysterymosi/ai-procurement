@@ -1,0 +1,36 @@
+---
+description: Load project-installed agent skills (Next.js, shadcn/ui, Supabase, ui-ux-pro-max) before editing matching code
+alwaysApply: true
+---
+
+# Use installed skills (`.agents/skills`)
+
+Repo skills are **not** general training—read the right `SKILL.md` **before** you edit matching areas.
+
+## Discover what’s installed
+
+1. Open **`skills-lock.json`** at the repo root for the canonical skill names.
+2. For each skill name, the entrypoint is **`.agents/skills/<name>/SKILL.md`**.
+3. Follow links from that file (e.g. `.agents/skills/nextjs/references/`, `.agents/skills/shadcn/rules/`) when the SKILL tells you to.
+
+If the filesystem and `skills-lock.json` disagree, trust `.agents/skills/*/SKILL.md` on disk and update `skills-lock.json` when adding/removing skills.
+
+## When to load which skill
+
+| Skill | Path | Load when |
+|-------|------|-----------|
+| **nextjs** | `.agents/skills/nextjs/SKILL.md` | `src/app/**`, App Router, layouts, Server Components / Actions, `middleware.ts` / proxy, `next.config.*`, routing, Next/Vercel CLI, caching/data-fetch patterns. |
+| **shadcn** | `.agents/skills/shadcn/SKILL.md` | `components.json`, `src/components/ui/**`, Tailwind + tokens, forms/dialogs/tables, **or** running `shadcn` CLI. Prefer Base UI patterns from this repo (often **`render` instead of Radix `asChild`**—see skill `base-vs-radix`). |
+| **supabase** | `.agents/skills/supabase/SKILL.md` | Auth (`@supabase/ssr`, cookies, sessions), **RLS**, SQL migrations, `src/lib/supabase/**`, service role vs anon keys, realtime/storage/edge—any Supabase product touch. |
+| **ui-ux-pro-max** | `.agents/skills/ui-ux-pro-max/SKILL.md` | UI structure, visual design, interaction patterns, UX/accessibility reviews, typography/color/layout choices, responsive behavior—not pure backend/API-only work. Follow linked `data/` assets when the SKILL points there. |
+
+**Overlap:** New screens usually need **nextjs + shadcn** (often **ui-ux-pro-max** for design polish); anything persisting or securing data adds **supabase**. Read **all** relevant SKILL files for that change before coding.
+
+## Workflow
+
+1. Classify the task (routing/data/UI/UX/auth/DB/security).
+2. **Read** applicable `.agents/skills/<name>/SKILL.md` (use the Read tool if needed).
+3. Implement using those conventions (deprecations, composition, RLS/security checklist).
+4. Optional: **[`AGENTS.md`](AGENTS.md)** repeats discovery + MCP notes for shadcn—keep rules and AGENTS aligned when skills change.
+
+Do **not** skip the Supabase skill when changing policies, auth flows, or keys—training data drifts; the SKILL stresses verification and security pitfalls.
