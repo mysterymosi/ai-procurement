@@ -137,12 +137,10 @@ export function LoginForm({
                 <div className="flex items-center gap-2">
                   <FieldLabel htmlFor="login-password">Password</FieldLabel>
                   <Link
-                    href="https://supabase.com/dashboard/project/_/auth/users"
-                    target="_blank"
-                    rel="noreferrer"
+                    href="/forgot-password"
                     className="ml-auto text-muted-foreground text-sm underline-offset-4 hover:underline"
                   >
-                    Reset via Supabase
+                    Forgot password?
                   </Link>
                 </div>
                 <PasswordInput
